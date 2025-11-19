@@ -1,0 +1,49 @@
+body {
+    background-color: rgb(181, 176, 176);
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    display: flex;
+    background-color: rgb(23, 122, 193);
+    height: 100px;
+    justify-content: center;
+    align-items: center;
+}
+
+.search-label {
+    margin: 20px 0 20px 30px;
+}
+
+.search-feature {
+    display: block;
+    margin-left: 30px;
+}
+
+h1 {
+    font-size: 3rem;
+    font-weight: bold;
+    margin: 0;
+    color: #fff;
+}
+
+.search-bar {
+    padding: 10px;
+    width: 350px;
+}
+
+#search-btn {
+    padding: 11.5px 15px;
+    border: none;
+    background-color: #af0707;
+    color: #fff;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.results-label {
+    margin: 50px 0 20px 30px;
+
+}
