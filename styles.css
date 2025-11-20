@@ -47,3 +47,42 @@ h1 {
     margin: 50px 0 20px 30px;
 
 }
+
+.results-container {
+    margin-left: 30px;
+}
+
+.superhero-card {
+    margin-bottom: 20px;
+    padding: 10px 0;
+}
+
+.superhero-card hr {
+    border: 0;
+    height: 1px;
+    background: #ccc;
+    margin: 20px 0;
+}
+
+.superhero-card h3 {
+    font-size: 1.2rem; 
+    margin-bottom: 5px;
+    height: 7px;
+}
+
+.superhero-card h3 strong {
+    text-transform: uppercase; 
+}
+
+.superhero-card .biography {
+    margin-top: 10px;
+    line-height: 1.5;
+    color: #333; 
+}
+
+.superhero-not-found {
+    color: #af0707; 
+    font-weight: bold;
+    font-size: 1.1rem;
+    padding-top: 10px;
+}

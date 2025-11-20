@@ -1,15 +1,5 @@
 <?php
 
-$search = isset($_GET['query']) ? strtolower(trim($_GET['query'])) : "";
-
-if ($search !== "") {
-    $superheroes = array_filter($superheroes, function ($hero) use ($search) {
-        return strpos(strtolower($hero['name']), $search) !== false ||
-               strpos(strtolower($hero['alias']), $search) !== false;
-    });
-}
-
-
 $superheroes = [
   [
       "id" => 1,
@@ -73,10 +63,40 @@ $superheroes = [
   ], 
 ];
 
-?>
+$searchTerm = isset($_GET['query']) ? strtolower(trim($_GET['query'])) : '';
 
-<ul>
-<?php foreach ($superheroes as $superhero): ?>
-  <li><?= $superhero['alias']; ?></li>
-<?php endforeach; ?>
-</ul>
+// 3. APPLY FILTERING LOGIC
+if (!empty($searchTerm)) {
+    // If a search term is present, filter the array
+    $results = array_filter($superheroes, function($superhero) use ($searchTerm) {
+        $alias = strtolower($superhero['alias']);
+        $name = strtolower($superhero['name']);
+
+        // Check if the search term is found in the name OR alias
+        return (strpos($alias, $searchTerm) !== false || strpos($name, $searchTerm) !== false);
+    });
+} else {
+    // If no search term is present, use the full list
+    $results = $superheroes;
+}
+
+// 4. OUTPUT THE RESULTS
+?>
+<div class="results-container">
+<?php if (empty($results)): ?>
+    <div class="superhero-not-found">
+        <hr>
+        SUPERHERO NOT FOUND
+    </div>
+<?php else: ?>
+    <?php foreach ($results as $superhero): ?>
+        <div class="superhero-card">
+            <hr>
+            <h3><?= htmlspecialchars(strtoupper($superhero['alias'])); ?></h3>
+            <p class="real-name"> <strong> A.K.A. <?= htmlspecialchars($superhero['name']); ?> </strong></p>
+            <p class="biography"><?= htmlspecialchars($superhero['biography']); ?></p>
+            <hr>
+        </div>
+    <?php endforeach; ?>
+<?php endif; ?>
+</div>
