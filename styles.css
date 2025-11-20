@@ -1,5 +1,5 @@
 body {
-    background-color: rgb(181, 176, 176);
+    background-color: #b5b0b0;
     font-family: Arial, sans-serif;
     margin: 0;
     padding: 0;
@@ -7,7 +7,7 @@ body {
 
 header {
     display: flex;
-    background-color: rgb(23, 122, 193);
+    background-color: #3e84b7;
     height: 100px;
     justify-content: center;
     align-items: center;
@@ -37,7 +37,7 @@ h1 {
 #search-btn {
     padding: 11.5px 15px;
     border: none;
-    background-color: #af0707;
+    background-color: #bb1111;
     color: #fff;
     border-radius: 4px;
     cursor: pointer;
@@ -74,6 +74,10 @@ h1 {
     text-transform: uppercase; 
 }
 
+.superhero-card h4 strong {
+    text-transform: uppercase; 
+}
+
 .superhero-card .biography {
     margin-top: 10px;
     line-height: 1.5;
@@ -81,7 +85,7 @@ h1 {
 }
 
 .superhero-not-found {
-    color: #af0707; 
+    color: #bb1111; 
     font-weight: bold;
     font-size: 1.1rem;
     padding-top: 10px;
